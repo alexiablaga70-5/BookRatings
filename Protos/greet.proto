@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option csharp_namespace = "BookRatings.gRPC";
+
+package bookratings;
+
+service RatingsGrpc {
+  rpc GetAverageRatingByIsbn (AverageRatingRequest) returns (AverageRatingReply);
+}
+
+message AverageRatingRequest {
+  string isbn = 1;
+}
+
+message AverageRatingReply {
+  double averageRating = 1;
+  int32 ratingsCount = 2;
+}
